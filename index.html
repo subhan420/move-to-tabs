@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="page-header">
+    <h1>Countries</h1>
+  </header>
+
+  <div class="about-container">
+
+    <img class="about-image" id="about-image" src="assets/pakistan.jpg" alt="Pakistan"
+      onerror="this.style.background='#c8d4e0';this.removeAttribute('src')" />
+
+    <div class="tab-panel">
+
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="pane-pakistan"
+          onclick="switchTab(this,'pane-pakistan')">
+          Pakistan
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-switzerland"
+          onclick="switchTab(this,'pane-switzerland')">
+          Switzerland
+        </button>
+
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="pane-canada"
+          onclick="switchTab(this,'pane-canada')">
+          Canada
+        </button>
+      </div>
+
+      <div class="tab-content">
+
+        <div id="pane-pakistan" class="tab-pane active" role="tabpanel">
+          <h2>Pakistan</h2>
+          <p>
+            Pakistan is a country in South Asia known for its rich cultural
+            heritage, diverse landscapes, and historical significance. It is home
+            to some of the world's highest mountains, including K2, and has a
+            population of over 240 million people. Pakistan's culture is
+            influenced by various civilizations, making it a unique blend of
+            traditions, languages, and cuisines.
+          </p>
+        </div>
+
+        <div id="pane-switzerland" class="tab-pane" role="tabpanel">
+          <h2>Switzerland</h2>
+          <p>
+            Switzerland is a small but highly developed country in Central Europe,
+            famous for its breathtaking Alpine scenery, precision watches, and
+            high standard of living. It is known for its neutrality in
+            international affairs and is home to many global organizations.
+            Switzerland also has four national languages: German, French, Italian,
+            and Romansh.
+          </p>
+        </div>
+
+        <div id="pane-canada" class="tab-pane" role="tabpanel">
+          <h2>Canada</h2>
+          <p>
+            Canada is the second-largest country in the world by land area and is
+            located in North America. It is known for its vast forests, beautiful
+            lakes, multicultural society, and friendly people. Canada consistently
+            ranks among the best countries for quality of life and offers stunning
+            natural attractions such as Niagara Falls and the Rocky Mountains.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabImages = {
+      "pane-pakistan": {
+        src: "assets/pakistan.jpg",
+        alt: "Pakistan"
+      },
+      "pane-switzerland": {
+        src: "assets/switzerland.jpg",
+        alt: "Switzerland"
+      },
+      "pane-canada": {
+        src: "assets/canada.jpg",
+        alt: "Canada"
+      }
+    };
+
+    function switchTab(btn, paneId) {
+
+      document.querySelectorAll(".tab-btn").forEach(tab => {
+        tab.classList.remove("active");
+        tab.setAttribute("aria-selected", "false");
+      });
+
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      document.querySelectorAll(".tab-pane").forEach(pane => {
+        pane.classList.remove("active");
+      });
+
+      document.getElementById(paneId).classList.add("active");
+
+      const img = document.getElementById("about-image");
+      const data = tabImages[paneId];
+
+      img.style.opacity = "0";
+
+      setTimeout(() => {
+        img.src = data.src;
+        img.alt = data.alt;
+        img.style.opacity = "1";
+      }, 150);
+    }
+  </script>
+
+</body>
+
+</html>
